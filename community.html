@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community — PawLane</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* PAGE SPECIFIC STYLES */
+    .community-layout {
+      max-width: 800px;
+      margin: 40px auto 80px;
+      padding: 0 5%;
+    }
+
+    .create-post-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 40px;
+    }
+
+    .create-post-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--brown-dark);
+      margin-bottom: 16px;
+    }
+
+    .post-textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 2px solid rgba(200, 132, 58, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border 0.3s;
+      resize: vertical;
+    }
+
+    .post-textarea:focus {
+      border-color: var(--caramel);
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pet-type-select {
+      padding: 8px 12px;
+      border: 2px solid rgba(200, 132, 58, 0.2);
+      border-radius: 50px;
+      outline: none;
+      font-family: var(--font-body);
+      color: var(--brown);
+    }
+
+    .feed-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .community-post {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .post-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .post-meta h4 {
+      font-weight: 700;
+      color: var(--brown-dark);
+      font-size: 1.05rem;
+    }
+
+    .post-meta span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .post-content {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--charcoal);
+      white-space: pre-line;
+    }
+
+    .post-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      background: var(--cream);
+      color: var(--brown);
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .auth-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      z-index: 10;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .auth-overlay:hover {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .create-post-wrapper {
+      position: relative;
+    }
+
+    /* FLASH QUOTE MARQUEE */
+    .quote-flash-bar {
+      background: linear-gradient(135deg, #bbf7d0, #34d399);
+      /* Popup sparkly glossy light green */
+      color: #064e3b;
+      padding: 7px 0;
+      box-shadow: 0 4px 15px rgba(52, 211, 153, 0.4), inset 0 2px 10px rgba(255, 255, 255, 0.8);
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .quote-flash-content {
+      display: inline-block;
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      animation: marqueeLeftRight 22s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes marqueeLeftRight {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      100% {
+        transform: translateX(100vw);
+      }
+    }
+
+    /* COMMUNITY HERO ANIMATIONS */
+    .char-span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(30px) scale(0.5) rotate(-5deg);
+      animation: charPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes charPop {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+      }
+    }
+
+    .chat-icon {
+      display: inline-block;
+      animation: floatChat 2.5s ease-in-out infinite, pulseGlow 3s infinite;
+      transform-origin: bottom left;
+    }
+
+    @keyframes floatChat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-8px) rotate(15deg);
+      }
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 5px rgba(200, 132, 58, 0.4));
+      }
+
+      50% {
+        filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.8));
+      }
+    }
+
+    /* HERO VIDEO STYLES (SEAMLESS INTEGRATION) */
+    .page-hero.community-hero {
+      isolation: isolate;
+      /* Create new stacking context */
+    }
+
+    .hero-video-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      /* Full screen width */
+      height: 100%;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Removed the cream wash entirely so the video is 100% natural and vibrant */
+
+    .hero-video-bg video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Anchors the video to the very top edge so nothing gets cut off from the top */
+      object-position: center top;
+      border-radius: 0;
+    }
+
+    .page-hero.community-hero .page-hero-inner {
+      position: relative;
+      z-index: 3;
+      max-width: 60%;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .page-hero.community-hero .page-hero-inner h1 {
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .page-hero.community-hero .page-hero-inner p {
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .page-hero.community-hero .page-hero-inner .section-label {
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    @media (max-width: 900px) {
+      .page-hero.community-hero .page-hero-inner {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo"><span class="paw">🐾</span>Paw<span>Lane</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pets.html">Our Pets</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="community.html" class="active">Community</a></li>
+      <li><a href="charity.html">Charity</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="auth.html">Account</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="shop.html" class="btn-cart">🛒 Cart <span class="cart-count">0</span></a>
+      <button class="btn-nav-auth">Login / Register</button>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="index.html">🏠 Home</a>
+    <a href="pets.html">🐶 Our Pets</a>
+    <a href="shop.html">🛍️ Shop</a>
+    <a href="community.html">💬 Community</a>
+    <a href="charity.html">🐾 Charity</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="auth.html">👤 Account</a>
+  </div>
+
+  <div class="page-hero community-hero">
+    <div class="hero-video-bg">
+      <video autoplay loop muted playsinline>
+        <!-- The browser will look for a local file named 'hero-video.mp4' in your folder -->
+        <source src="hero-video.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="page-hero-inner">
+      <span class="section-label"><span class="chat-icon">💬</span> Pet Parents</span>
+      <h1 id="communityTitle">Community Stories</h1>
+      <p style="font-weight: 500;">Share your experiences, helpful tips, and heart-warming moments with the PawLane
+        family.</p>
+    </div>
+  </div>
+
+  <!-- FLASH QUOTE MARQUEE (FULL WIDTH) -->
+  <div class="quote-flash-bar">
+    <div class="quote-flash-content">
+      ✨🐾 "A dog is the only thing on earth that loves you more than he loves himself." — Josh Billings 🐾✨
+    </div>
+  </div>
+
+  <div class="community-layout">
+
+    <!-- CREATE POST AREA -->
+    <div class="create-post-wrapper" id="postWrapper">
+      <!-- Overlay block if not logged in -->
+      <div class="auth-overlay" id="authOverlay" onclick="redirectToLogin()">
+        <div class="btn-primary">🐾 Login to Post a Review</div>
+      </div>
+
+      <div class="create-post-card">
+        <h3>Share your story or review</h3>
+        <textarea id="postText" class="post-textarea" placeholder="What's your pet parenting experience?"></textarea>
+        <div class="post-actions">
+          <select id="petType" class="pet-type-select">
+            <option value="General">General</option>
+            <option value="Dogs 🐶">Dogs 🐶</option>
+            <option value="Cats 🐱">Cats 🐱</option>
+            <option value="Birds 🦜">Birds 🦜</option>
+            <option value="Fish 🐠">Fish 🐠</option>
+            <option value="Rabbits 🐰">Rabbits 🐰</option>
+          </select>
+          <button class="btn-primary" onclick="submitPost()">Post Review</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEED AREA -->
+    <div class="feed-container" id="feedContainer">
+      <!-- Generated by JS -->
+    </div>
+
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="paw">🐾</span>
+          Paw<span style="color:var(--caramel-light)">Lane</span>
+        </div>
+        <p>Your trusted destination for premium pets, quality supplies, and expert pet care advice since 2015.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="pets.html">Our Pets</a>
+        <a href="shop.html">Shop</a>
+        <a href="auth.html">My Account</a>
+      </div>
+      <div class="footer-col">
+        <h4>Pet Types</h4>
+        <a href="pets.html?type=dogs">Dogs</a>
+        <a href="pets.html?type=cats">Cats</a>
+        <a href="pets.html?type=birds">Birds</a>
+        <a href="pets.html?type=fish">Fish</a>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:0.85rem;margin-bottom:12px;">Get pet care tips & exclusive deals.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="your@email.com" />
+          <button>Subscribe 📧</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="dev-footer">
+        <div class="dev-icon-wrap">
+          <div style="font-size:2.2rem; animation: float-hero 3s ease-in-out infinite;">🐾</div>
+          <div style="color:var(--caramel); margin-top: 8px; letter-spacing:8px; font-size:1.2rem;">✨ ✨ ✨</div>
+        </div>
+        <div class="dev-name">Annu Mishra</div>
+        <div class="dev-subtitle">
+          1ST YEAR <span>|</span> COMPUTER SCIENCE & ENGINEERING <span>|</span> AMRITA VISHWA VIDYAPEETHAM
+        </div>
+        <div class="dev-quote">"Built with love, powered by coffee & puppies ✨"</div>
+        <div class="dev-links">
+          <a href="https://github.com/annumishra25" target="_blank" class="dev-link-btn">
+            <svg fill="currentColor" viewBox="0 0 24 24" style="width:18px;">
+              <path fill-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                clip-rule="evenodd"></path>
+            </svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/annu-mishra-90742537a" target="_blank" class="dev-link-btn">
+            <svg fill="currentColor" viewBox="0 0 24 24" style="width:18px;">
+              <path fill-rule="evenodd"
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                clip-rule="evenodd"></path>
+            </svg>
+            LinkedIn
+          </a>
+        </div>
+        <div class="dev-copyright">© 2026 PAWLANE · ALL RIGHTS RESERVED</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const INITIAL_POSTS = [
+      {
+        id: 1,
+        author: 'Priya Sharma',
+        avatar: '<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">',
+        date: 'April 8, 2026',
+        text: 'Adopted our Labrador Max from PawLane and the experience was seamless! He is so well-socialized and full of energy. Cannot imagine our home without him now. Highly recommend getting your pets from here!',
+        tag: 'Dogs 🐶'
+      },
+      {
+        id: 2,
+        author: 'Arjun Mehta',
+        avatar: '<img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=100&q=80" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">',
+        date: 'April 5, 2026',
+        text: 'The shop section has everything. Got a huge climbing tree for my Persian cat Luna. She is absolutely obsessed with it. It’s great to have a place where I can trust the quality of products.',
+        tag: 'Cats 🐱'
+      }
+    ];
+
+    function getPosts() {
+      try {
+        const stored = localStorage.getItem('petshop_community_posts_v2');
+        if (stored) return JSON.parse(stored);
+      } catch (e) { }
+
+      localStorage.setItem('petshop_community_posts_v2', JSON.stringify(INITIAL_POSTS));
+      return INITIAL_POSTS;
+    }
+
+    function savePosts(posts) {
+      localStorage.setItem('petshop_community_posts_v2', JSON.stringify(posts));
+    }
+
+    function renderFeed() {
+      const posts = getPosts();
+      const container = document.getElementById('feedContainer');
+
+      if (posts.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:var(--muted);">No posts yet. Be the first to share your story!</p>';
+        return;
+      }
+
+      container.innerHTML = posts.sort((a, b) => b.id - a.id).map(p => `
+        <div class="community-post" data-reveal="0s">
+          <div class="post-header">
+            <div class="post-avatar">${p.avatar}</div>
+            <div class="post-meta">
+              <h4>${p.author}</h4>
+              <span>${p.date}</span>
+            </div>
+          </div>
+          <div class="post-content">${p.text}</div>
+          <div class="post-tags">
+            <span class="tag">${p.tag}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // trigger scroll reveal
+      document.querySelectorAll('#feedContainer [data-reveal]').forEach((el, i) => {
+        el.style.transitionDelay = (i * 0.1) + 's';
+        setTimeout(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        }, 50);
+      });
+    }
+
+    function checkAuth() {
+      const isLoggedIn = Auth.isLoggedIn();
+      document.getElementById('authOverlay').style.display = isLoggedIn ? 'none' : 'flex';
+    }
+
+    function redirectToLogin() {
+      window.location.href = 'auth.html?tab=login';
+    }
+
+    function submitPost() {
+      if (!Auth.isLoggedIn()) {
+        redirectToLogin();
+        return;
+      }
+
+      const textVal = document.getElementById('postText').value.trim();
+      const tagVal = document.getElementById('petType').value;
+
+      if (!textVal) {
+        showToast('Please write something before posting', '⚠️');
+        return;
+      }
+
+      const user = Auth.getUser();
+      const posts = getPosts();
+
+      const newPost = {
+        id: Date.now(),
+        author: user.name || 'Anonymous',
+        avatar: '👤',
+        date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+        text: textVal,
+        tag: tagVal
+      };
+
+      posts.push(newPost);
+      savePosts(posts);
+
+      document.getElementById('postText').value = '';
+      showToast('Your story has been posted!', '🎉');
+      renderFeed();
+    }
+
+    function animateHeroText() {
+      const titleEl = document.getElementById('communityTitle');
+      if (titleEl) {
+        const text = titleEl.innerText;
+        titleEl.innerHTML = '';
+
+        let charIndex = 0;
+        const lines = text.split('\\n');
+
+        lines.forEach((line, lineIdx) => {
+          const words = line.split(' ');
+          words.forEach((word, wordIdx) => {
+            const wordSpan = document.createElement('span');
+            wordSpan.style.display = 'inline-block';
+            wordSpan.style.whiteSpace = 'nowrap';
+
+            word.split('').forEach((char) => {
+              const span = document.createElement('span');
+              span.innerText = char;
+              span.className = 'char-span';
+              span.style.animationDelay = `${charIndex * 0.08}s`;
+              wordSpan.appendChild(span);
+              charIndex++;
+            });
+
+            titleEl.appendChild(wordSpan);
+
+            if (wordIdx < words.length - 1) {
+              titleEl.appendChild(document.createTextNode(' '));
+            }
+          });
+
+          if (lineIdx < lines.length - 1) {
+            titleEl.appendChild(document.createElement('br'));
+          }
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuth();
+      renderFeed();
+      animateHeroText();
+    });
+  </script>
+</body>
+
+</html>

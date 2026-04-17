@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — PawLane</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding: 60px 5%;
+      align-items: center;
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--brown-dark);
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 15px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-form {
+      background: white;
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-form label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--brown-dark);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(200, 132, 58, 0.3);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      margin-bottom: 20px;
+      outline: none;
+      transition: all var(--transition);
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--caramel);
+      box-shadow: 0 0 0 4px rgba(200, 132, 58, 0.1);
+    }
+
+    /* HERO ANIMATIONS */
+    .char-span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(30px) scale(0.5) rotate(-5deg);
+      animation: charPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes charPop {
+      to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+    }
+    .chat-icon {
+      display: inline-block;
+      animation: floatChat 2.5s ease-in-out infinite, pulseGlow 3s infinite;
+      transform-origin: bottom left;
+    }
+    @keyframes floatChat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(15deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(200, 132, 58, 0.4)); }
+      50% { filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.8)); }
+    }
+
+    @media (max-width: 900px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- PAGE CURTAIN -->
+  <div id="page-curtain">
+    <div class="curtain-left"></div>
+    <div class="curtain-right"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <span class="paw">🐾</span>
+      Paw<span>Lane</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pets.html">Our Pets</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="charity.html">Charity</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="auth.html">Account</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-cart" onclick="openCart()">
+        🛒 Cart <span class="cart-count">0</span>
+      </button>
+      <button class="btn-nav-auth" onclick="window.location.href='auth.html'">Login / Register</button>
+    </div>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu">
+    <a href="index.html">🏠 Home</a>
+    <a href="pets.html">🐶 Our Pets</a>
+    <a href="shop.html">🛍️ Shop</a>
+    <a href="community.html">💬 Community</a>
+    <a href="charity.html">🐾 Charity</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="auth.html">👤 Account</a>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="section-label" style="font-size: 1.8rem; font-weight: 800; display: inline-block; margin-bottom: 15px;"><span class="chat-icon" style="font-size: 2.5rem; vertical-align: middle; margin-right: 8px;">📞</span>Get in Touch</span>
+      <h1 id="pageTitle">We'd Love to Hear From You</h1>
+      <p>Whether you have a question about our pets, products, or services, our team is ready to answer all your questions.</p>
+    </div>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info">
+      <h3>PawLane Headquarters</h3>
+      <p><span style="font-size: 1.5rem;">📍</span> 123 Pet Avenue, Cyber City</p>
+      <p><span style="font-size: 2.2rem; vertical-align: middle; margin-right: 10px;">📞</span><span style="font-size: 1.4rem; font-weight: bold; color: var(--caramel);">+91 98765 43210</span></p>
+      <p><span style="font-size: 1.5rem;">✉️</span> support@pawlane.com</p>
+      <p>🕒 Mon - Sat: 9:00 AM - 8:00 PM</p>
+      
+      <div style="margin-top:40px; width:100%; height:250px; background:#f0c4a0; border-radius:16px; display:flex; align-items:center; justify-content:center; color:#6b3f1f; font-weight:bold; overflow:hidden;">
+        <!-- Simulated Map Area -->
+        <div style="text-align:center;">
+          <span style="font-size:3rem;">🗺️</span><br>Map Location
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleContactSubmit(event)">
+      <h2 style="font-family: var(--font-accent); color: hotpink; font-size: 3.5rem; text-align: center; margin-bottom: 25px;">Contact Us</h2>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="John Doe" required />
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="john@example.com" required />
+
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" placeholder="How can we help?" required />
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
+
+      <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Send Message</button>
+      
+      <div style="margin-top: 15px; text-align: right;">
+        <button type="button" onclick="ContactManager.downloadCSV()" style="background: none; border: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 0.85rem;">Admin: Download Messages (CSV)</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="paw">🐾</span>
+          Paw<span style="color:var(--caramel-light)">Lane</span>
+        </div>
+        <p>Your trusted destination for premium pets, quality supplies, and expert pet care advice since 2015.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="pets.html">Our Pets</a>
+        <a href="shop.html">Shop</a>
+        <a href="auth.html">My Account</a>
+      </div>
+      <div class="footer-col">
+        <h4>Pet Types</h4>
+        <a href="pets.html?type=dogs">Dogs</a>
+        <a href="pets.html?type=cats">Cats</a>
+        <a href="pets.html?type=birds">Birds</a>
+        <a href="pets.html?type=fish">Fish</a>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:0.85rem;margin-bottom:12px;">Get pet care tips & exclusive deals.</p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="your@email.com" />
+          <button>Subscribe 📧</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="dev-footer">
+        <div class="dev-icon-wrap">
+          <div style="font-size:2.2rem; animation: float-hero 3s ease-in-out infinite;">🐾</div>
+          <div style="color:var(--caramel); margin-top: 8px; letter-spacing:8px; font-size:1.2rem;">✨ ✨ ✨</div>
+        </div>
+        <div class="dev-name">Annu Mishra</div>
+        <div class="dev-subtitle">
+          1ST YEAR <span>|</span> COMPUTER SCIENCE & ENGINEERING <span>|</span> AMRITA VISHWA VIDYAPEETHAM
+        </div>
+        <div class="dev-quote">"Built with love, powered by coffee & puppies ✨"</div>
+        <div class="dev-links">
+          <a href="https://github.com/annumishra25" target="_blank" class="dev-link-btn">
+            <svg fill="currentColor" viewBox="0 0 24 24" style="width:18px;">
+              <path fill-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                clip-rule="evenodd"></path>
+            </svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/annu-mishra-90742537a" target="_blank" class="dev-link-btn">
+            <svg fill="currentColor" viewBox="0 0 24 24" style="width:18px;">
+              <path fill-rule="evenodd"
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                clip-rule="evenodd"></path>
+            </svg>
+            LinkedIn
+          </a>
+        </div>
+        <div class="dev-copyright">© 2026 PAWLANE · ALL RIGHTS RESERVED</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function animateHeroText() {
+      const titleEl = document.getElementById('pageTitle');
+      if (titleEl) {
+        const text = titleEl.innerText;
+        titleEl.innerHTML = '';
+        
+        let charIndex = 0;
+        const lines = text.split('\\n');
+        
+        lines.forEach((line, lineIdx) => {
+          const words = line.split(' ');
+          words.forEach((word, wordIdx) => {
+            const wordSpan = document.createElement('span');
+            wordSpan.style.display = 'inline-block';
+            wordSpan.style.whiteSpace = 'nowrap';
+            
+            word.split('').forEach((char) => {
+              const span = document.createElement('span');
+              span.innerText = char;
+              span.className = 'char-span';
+              span.style.animationDelay = `${charIndex * 0.08}s`;
+              wordSpan.appendChild(span);
+              charIndex++;
+            });
+            
+            titleEl.appendChild(wordSpan);
+            
+            if (wordIdx < words.length - 1) {
+              titleEl.appendChild(document.createTextNode(' '));
+            }
+          });
+          
+          if (lineIdx < lines.length - 1) {
+            titleEl.appendChild(document.createElement('br'));
+          }
+        });
+      }
+    }
+    document.addEventListener('DOMContentLoaded', animateHeroText);
+  </script>
+</body>
+</html>

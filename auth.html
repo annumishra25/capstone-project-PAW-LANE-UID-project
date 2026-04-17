@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Register — PawLane</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── AUTH PAGE SPECIFIC ── */
+
+    body { background: linear-gradient(135deg, var(--warm-white) 0%, var(--blush) 100%); }
+
+    .auth-page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 70px;
+    }
+
+    /* LEFT PANEL — Branding */
+    .auth-brand {
+      background: linear-gradient(150deg, var(--brown-dark), var(--brown));
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 80px 8% 60px;
+      position: relative; overflow: hidden;
+    }
+    .auth-brand::before {
+      content: '';
+      position: absolute; bottom: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(200,132,58,0.2), transparent 70%);
+      border-radius: 50%;
+    }
+    .auth-brand::after {
+      content: '🐾';
+      position: absolute; top: 40px; right: 40px;
+      font-size: 8rem; opacity: 0.06;
+    }
+    .auth-brand-logo {
+      font-family: var(--font-display);
+      font-size: 2.2rem; font-weight: 900;
+      color: var(--cream); margin-bottom: 8px;
+    }
+    .auth-brand-logo span { color: var(--caramel-light); }
+    .auth-brand-tagline {
+      font-family: var(--font-accent);
+      font-size: 1.1rem; color: rgba(253,246,236,0.6);
+      margin-bottom: 48px;
+    }
+    .auth-brand h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      color: var(--cream); line-height: 1.2; margin-bottom: 20px;
+    }
+    .auth-brand p {
+      color: rgba(253,246,236,0.6); font-size: 1rem;
+      line-height: 1.7; max-width: 380px; margin-bottom: 40px;
+    }
+    .auth-features { display: flex; flex-direction: column; gap: 16px; }
+    .auth-feature {
+      display: flex; align-items: center; gap: 14px;
+      color: rgba(253,246,236,0.85); font-size: 0.9rem;
+    }
+    .auth-feature-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .auth-pet-paws {
+      position: absolute; bottom: 40px; left: 8%;
+      display: flex; gap: 8px; opacity: 0.3;
+    }
+    .auth-pet-paws span { font-size: 1.5rem; }
+
+    /* RIGHT PANEL — Form */
+    .auth-form-panel {
+      display: flex; align-items: center; justify-content: center;
+      padding: 60px 8%;
+    }
+    .auth-box {
+      width: 100%; max-width: 440px;
+    }
+    .auth-tabs {
+      display: flex; gap: 4px;
+      background: var(--blush); border-radius: var(--radius);
+      padding: 5px; margin-bottom: 32px;
+    }
+    .auth-tab {
+      flex: 1; padding: 12px;
+      border-radius: calc(var(--radius) - 4px);
+      font-size: 0.9rem; font-weight: 600;
+      background: transparent; color: var(--muted);
+      transition: all var(--transition);
+      text-align: center;
+    }
+    .auth-tab.active {
+      background: white; color: var(--brown-dark);
+      box-shadow: var(--shadow-soft);
+    }
+    .auth-tab:hover:not(.active) { color: var(--brown); }
+
+    /* Form */
+    .form-group { margin-bottom: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-label {
+      display: block; font-size: 0.83rem; font-weight: 600;
+      color: var(--brown-dark); margin-bottom: 7px;
+    }
+    .form-input {
+      width: 100%; padding: 12px 16px;
+      background: white; border: 2px solid rgba(200,132,58,0.2);
+      border-radius: var(--radius-sm); outline: none;
+      font-family: var(--font-body); font-size: 0.9rem;
+      color: var(--charcoal); transition: border-color var(--transition);
+    }
+    .form-input::placeholder { color: var(--muted); }
+    .form-input:focus { border-color: var(--caramel); }
+    .form-input.error { border-color: #e05c5c; }
+
+    .input-wrapper {
+      position: relative;
+    }
+    .input-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      font-size: 1rem; pointer-events: none;
+    }
+    .input-wrapper .form-input { padding-left: 42px; }
+    .input-toggle {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      background: transparent; font-size: 1rem; color: var(--muted);
+      cursor: pointer; transition: color var(--transition);
+    }
+    .input-toggle:hover { color: var(--caramel); }
+
+    .form-error {
+      font-size: 0.78rem; color: #e05c5c;
+      margin-top: 5px; display: none;
+    }
+    .form-error.show { display: block; }
+
+    .strength-bar { height: 4px; border-radius: 2px; background: #eee; margin-top: 6px; overflow: hidden; }
+    .strength-fill { height: 100%; border-radius: 2px; width: 0; transition: all 0.3s ease; }
+    .strength-label { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+
+    .form-check {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.83rem; color: var(--muted); cursor: pointer;
+      margin-bottom: 20px;
+    }
+    .form-check input[type=checkbox] {
+      accent-color: var(--caramel); margin-top: 2px;
+      width: 15px; height: 15px; flex-shrink: 0; cursor: pointer;
+    }
+    .form-check a { color: var(--caramel); text-decoration: underline; }
+
+    .btn-auth {
+      width: 100%; background: var(--caramel); color: white;
+      padding: 14px; border-radius: var(--radius-sm);
+      font-size: 1rem; font-weight: 700;
+      transition: all var(--transition);
+      box-shadow: 0 4px 16px rgba(200,132,58,0.3);
+      margin-bottom: 16px;
+    }
+    .btn-auth:hover {
+      background: var(--brown);
+      box-shadow: 0 8px 24px rgba(107,63,31,0.3);
+      transform: translateY(-1px);
+    }
+    .btn-auth:active { transform: none; }
+    .btn-auth:disabled { background: var(--muted); box-shadow: none; cursor: not-allowed; transform: none; }
+
+    .auth-divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 20px 0; color: var(--muted); font-size: 0.82rem;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: ''; flex: 1; height: 1px; background: rgba(200,132,58,0.2);
+    }
+
+    .btn-social {
+      width: 100%; background: white; color: var(--charcoal);
+      border: 2px solid rgba(200,132,58,0.2); border-radius: var(--radius-sm);
+      padding: 12px; font-size: 0.9rem; font-weight: 500;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: all var(--transition); margin-bottom: 10px;
+    }
+    .btn-social:hover { border-color: var(--caramel); background: var(--blush); }
+
+    .form-link {
+      text-align: center; font-size: 0.85rem; color: var(--muted);
+    }
+    .form-link a { color: var(--caramel); font-weight: 600; }
+    .form-link a:hover { text-decoration: underline; }
+
+    .form-forgot { text-align: right; margin-top: -10px; margin-bottom: 18px; }
+    .form-forgot a { font-size: 0.8rem; color: var(--caramel); }
+    .form-forgot a:hover { text-decoration: underline; }
+
+    /* Success state */
+    .auth-success {
+      text-align: center; padding: 40px 20px;
+      animation: fadeUp 0.5s ease;
+    }
+    .success-icon {
+      width: 80px; height: 80px; background: var(--sage-light);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 2.5rem;
+      margin: 0 auto 20px;
+    }
+    .auth-success h3 {
+      font-family: var(--font-display); font-size: 1.6rem;
+      color: var(--brown-dark); margin-bottom: 10px;
+    }
+    .auth-success p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    /* Profile panel */
+    .profile-panel { display: none; }
+    .profile-header {
+      display: flex; align-items: center; gap: 18px;
+      background: white; border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow-soft); margin-bottom: 20px;
+    }
+    .profile-avatar {
+      width: 70px; height: 70px; background: var(--blush);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 2rem; flex-shrink: 0;
+    }
+    .profile-name {
+      font-family: var(--font-display); font-size: 1.3rem;
+      font-weight: 700; color: var(--brown-dark);
+    }
+    .profile-email { font-size: 0.85rem; color: var(--muted); }
+    .profile-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px; margin-bottom: 20px;
+    }
+    .profile-stat {
+      background: white; border-radius: var(--radius-sm);
+      padding: 18px; box-shadow: var(--shadow-soft); text-align: center;
+    }
+    .profile-stat-num {
+      font-family: var(--font-display); font-size: 1.6rem;
+      font-weight: 900; color: var(--caramel);
+    }
+    .profile-stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .btn-logout {
+      width: 100%; background: transparent; color: #e05c5c;
+      border: 2px solid #e05c5c; border-radius: var(--radius-sm);
+      padding: 12px; font-size: 0.9rem; font-weight: 600;
+      transition: all var(--transition);
+    }
+    .btn-logout:hover { background: #e05c5c; color: white; }
+
+    @media (max-width: 860px) {
+      .auth-page { grid-template-columns: 1fr; }
+      .auth-brand { display: none; }
+    }
+    @media (max-width: 480px) {
+      .auth-form-panel { padding: 40px 5%; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">🐾 Paw<span>Lane</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pets.html">Our Pets</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="charity.html">Charity</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="auth.html" class="active">Account</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="shop.html" class="btn-cart">🛒 Cart <span class="cart-count">0</span></a>
+      <button class="btn-nav-auth">Login / Register</button>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu">
+    <a href="index.html">🏠 Home</a>
+    <a href="pets.html">🐶 Our Pets</a>
+    <a href="shop.html">🛍️ Shop</a>
+    <a href="community.html">💬 Community</a>
+    <a href="charity.html">🐾 Charity</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="auth.html">👤 Account</a>
+  </div>
+
+  <!-- AUTH PAGE -->
+  <div class="auth-page">
+
+    <!-- LEFT: BRAND -->
+    <div class="auth-brand">
+      <div class="auth-brand-logo">🐾 Paw<span>Lane</span></div>
+      <div class="auth-brand-tagline">Your Pet's Happy Place</div>
+      <h2>Join the PawLane Family</h2>
+      <p>Create your account to adopt pets, track orders, save your wishlist, and get exclusive member deals.</p>
+      <div class="auth-features">
+        <div class="auth-feature">
+          <div class="auth-feature-icon">🐶</div>
+          <div>Adopt from 200+ verified, healthy pets</div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">🛍️</div>
+          <div>Shop 5,000+ curated pet products</div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">💝</div>
+          <div>Exclusive member discounts & early access</div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">📦</div>
+          <div>Track orders and manage your profile</div>
+        </div>
+      </div>
+      <div class="auth-pet-paws">
+        <span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: FORM -->
+    <div class="auth-form-panel">
+      <div class="auth-box" id="authBox">
+
+        <!-- AUTH FORM (login/register) -->
+        <div id="authForms">
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+            <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Create Account</button>
+          </div>
+
+          <!-- LOGIN FORM -->
+          <div id="loginForm">
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📧</span>
+                <input type="email" class="form-input" id="loginEmail" placeholder="your@email.com" />
+              </div>
+              <div class="form-error" id="loginEmailErr">Please enter a valid email.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input type="password" class="form-input" id="loginPassword" placeholder="Your password" />
+                <button class="input-toggle" type="button" onclick="togglePass('loginPassword', this)">👁️</button>
+              </div>
+              <div class="form-error" id="loginPassErr">Password must be at least 6 characters.</div>
+            </div>
+            <div class="form-forgot"><a href="#" onclick="forgotPassword()">Forgot password?</a></div>
+            <button class="btn-auth" id="loginBtn" onclick="handleLogin()">Sign In 🐾</button>
+            <div class="auth-divider">or continue with</div>
+            <button class="btn-social" onclick="socialLogin('Google')">
+              <span>🌐</span> Continue with Google
+            </button>
+            <div class="form-link" style="margin-top:16px;">
+              Don't have an account? <a onclick="switchTab('register')">Create one →</a>
+            </div>
+          </div>
+
+          <!-- REGISTER FORM -->
+          <div id="registerForm" style="display:none;">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">First Name</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">👤</span>
+                  <input type="text" class="form-input" id="regFirst" placeholder="Arjun" />
+                </div>
+                <div class="form-error" id="regFirstErr">Required.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-input" id="regLast" placeholder="Sharma" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📧</span>
+                <input type="email" class="form-input" id="regEmail" placeholder="your@email.com" />
+              </div>
+              <div class="form-error" id="regEmailErr">Please enter a valid email.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📞</span>
+                <input type="tel" class="form-input" id="regPhone" placeholder="+91 98765 43210" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔒</span>
+                <input type="password" class="form-input" id="regPass" placeholder="Min. 8 characters" oninput="checkStrength(this.value)" />
+                <button class="input-toggle" type="button" onclick="togglePass('regPass', this)">👁️</button>
+              </div>
+              <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+              <div class="strength-label" id="strengthLabel"></div>
+              <div class="form-error" id="regPassErr">Password must be at least 8 characters.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirm Password</label>
+              <div class="input-wrapper">
+                <span class="input-icon">🔐</span>
+                <input type="password" class="form-input" id="regPassConfirm" placeholder="Repeat password" />
+                <button class="input-toggle" type="button" onclick="togglePass('regPassConfirm', this)">👁️</button>
+              </div>
+              <div class="form-error" id="regPassMatchErr">Passwords do not match.</div>
+            </div>
+            <label class="form-check">
+              <input type="checkbox" id="regTerms" />
+              <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+            </label>
+            <button class="btn-auth" id="registerBtn" onclick="handleRegister()">Create Account 🐾</button>
+            <div class="auth-divider">or continue with</div>
+            <button class="btn-social" onclick="socialLogin('Google')">
+              <span>🌐</span> Continue with Google
+            </button>
+            <div class="form-link" style="margin-top:16px;">
+              Already have an account? <a onclick="switchTab('login')">Sign in →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUCCESS STATE -->
+        <div class="auth-success" id="authSuccess" style="display:none;"></div>
+
+        <!-- PROFILE (logged-in state) -->
+        <div class="profile-panel" id="profilePanel">
+          <div class="profile-header">
+            <div class="profile-avatar">👤</div>
+            <div>
+              <div class="profile-name" id="profileName">—</div>
+              <div class="profile-email" id="profileEmail">—</div>
+              <div style="margin-top:6px;"><span class="badge-new">Member</span></div>
+            </div>
+          </div>
+          <div class="profile-grid">
+            <div class="profile-stat">
+              <div class="profile-stat-num" id="cartCount">0</div>
+              <div class="profile-stat-label">Items in Cart</div>
+            </div>
+            <div class="profile-stat">
+              <div class="profile-stat-num">0</div>
+              <div class="profile-stat-label">Orders Placed</div>
+            </div>
+            <div class="profile-stat">
+              <div class="profile-stat-num">0</div>
+              <div class="profile-stat-label">Wishlist Items</div>
+            </div>
+            <div class="profile-stat">
+              <div class="profile-stat-num">🥉</div>
+              <div class="profile-stat-label">PawPoints Level</div>
+            </div>
+          </div>
+          <a href="shop.html" class="btn-primary" style="width:100%;justify-content:center;margin-bottom:12px;">🛍️ Continue Shopping</a>
+          <a href="pets.html" class="btn-outline" style="width:100%;justify-content:center;margin-bottom:20px;">🐾 Browse Pets</a>
+          <button class="btn-logout" onclick="Auth.logout()">Logout</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    /* ── AUTH PAGE JS ── */
+
+    function switchTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('tab-login').classList.toggle('active', isLogin);
+      document.getElementById('tab-register').classList.toggle('active', !isLogin);
+    }
+
+    function togglePass(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      btn.textContent = isPass ? '🙈' : '👁️';
+    }
+
+    function checkStrength(val) {
+      const fill = document.getElementById('strengthFill');
+      const label = document.getElementById('strengthLabel');
+      
+      if (val.length === 0) {
+        fill.style.width = '0%';
+        fill.style.background = '#eee';
+        label.textContent = '';
+        return;
+      }
+
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^a-zA-Z0-9]/.test(val)) score++;
+      
+      let width = '33%';
+      let color = '#e05c5c'; // Red
+      let text = 'Weak';
+
+      if (score === 2 || score === 3) {
+        width = '66%';
+        color = '#f0a500'; // Orange
+        text = 'Medium';
+      } else if (score >= 4) {
+        width = '100%';
+        color = '#4caf50'; // Green
+        text = 'Strong';
+      }
+
+      fill.style.width = width;
+      fill.style.background = color;
+      label.textContent = text;
+    }
+
+    function showError(id, show) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('show', show);
+    }
+
+    function handleLogin() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass  = document.getElementById('loginPassword').value;
+      let valid = true;
+
+      const emailOk = email.includes('@') && email.includes('.');
+      showError('loginEmailErr', !emailOk);
+      if (!emailOk) valid = false;
+      document.getElementById('loginEmail').classList.toggle('error', !emailOk);
+
+      const passOk = pass.length >= 6;
+      showError('loginPassErr', !passOk);
+      if (!passOk) valid = false;
+      document.getElementById('loginPassword').classList.toggle('error', !passOk);
+
+      if (!valid) return;
+
+      const btn = document.getElementById('loginBtn');
+      btn.textContent = 'Signing in… 🐾';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        Auth.login({ name: email.split('@')[0], email, joinedDate: new Date().toLocaleDateString() });
+        showSuccessLogin(email.split('@')[0]);
+      }, 1200);
+    }
+
+    function handleRegister() {
+      const first = document.getElementById('regFirst').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const pass  = document.getElementById('regPass').value;
+      const conf  = document.getElementById('regPassConfirm').value;
+      const terms = document.getElementById('regTerms').checked;
+      let valid = true;
+
+      const firstOk = first.length > 0;
+      showError('regFirstErr', !firstOk);
+      document.getElementById('regFirst').classList.toggle('error', !firstOk);
+      if (!firstOk) valid = false;
+
+      const emailOk = email.includes('@') && email.includes('.');
+      showError('regEmailErr', !emailOk);
+      document.getElementById('regEmail').classList.toggle('error', !emailOk);
+      if (!emailOk) valid = false;
+
+      const passOk = pass.length >= 8;
+      showError('regPassErr', !passOk);
+      document.getElementById('regPass').classList.toggle('error', !passOk);
+      if (!passOk) valid = false;
+
+      const matchOk = pass === conf && conf.length > 0;
+      showError('regPassMatchErr', !matchOk);
+      document.getElementById('regPassConfirm').classList.toggle('error', !matchOk);
+      if (!matchOk) valid = false;
+
+      if (!terms) {
+        showToast('Please accept the Terms of Service to continue.', '⚠️');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      const last = document.getElementById('regLast').value.trim();
+      const fullName = last ? `${first} ${last}` : first;
+
+      const btn = document.getElementById('registerBtn');
+      btn.textContent = 'Creating account… 🐾';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        Auth.register({ name: fullName, email, joinedDate: new Date().toLocaleDateString() });
+        showSuccessRegister(fullName);
+      }, 1400);
+    }
+
+    function showSuccessLogin(name) {
+      document.getElementById('authForms').style.display = 'none';
+      const s = document.getElementById('authSuccess');
+      s.style.display = 'block';
+      s.innerHTML = `
+        <div class="success-icon">🎉</div>
+        <h3>Welcome back, ${name}!</h3>
+        <p>You're now signed in. Enjoy shopping and browsing our lovely pets!</p>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
+          <a href="shop.html" class="btn-primary">🛍️ Shop Now</a>
+          <a href="pets.html" class="btn-secondary">🐾 See Pets</a>
+        </div>
+      `;
+    }
+
+    function showSuccessRegister(name) {
+      document.getElementById('authForms').style.display = 'none';
+      const s = document.getElementById('authSuccess');
+      s.style.display = 'block';
+      s.innerHTML = `
+        <div class="success-icon">🐾</div>
+        <h3>Welcome to PawLane, ${name}!</h3>
+        <p>Your account has been created successfully. You're now part of our pet-loving family!</p>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
+          <a href="pets.html" class="btn-primary">🐶 Meet Our Pets</a>
+          <a href="shop.html" class="btn-secondary">🛍️ Start Shopping</a>
+        </div>
+      `;
+    }
+
+    function socialLogin(provider) {
+      showToast(`Connecting with ${provider}…`, '🔗');
+      setTimeout(() => {
+        const mockEmail = `user@${provider.toLowerCase()}.com`;
+        Auth.login({ name: `${provider} User`, email: mockEmail, joinedDate: new Date().toLocaleDateString() });
+        showSuccessLogin(`${provider} User`);
+      }, 1500);
+    }
+
+    function forgotPassword() {
+      const email = document.getElementById('loginEmail').value.trim();
+      if (!email.includes('@')) {
+        showToast('Enter your email above first', '⚠️');
+        return;
+      }
+      showToast(`Reset link sent to ${email}!`, '📧');
+    }
+
+    /* ── CHECK IF ALREADY LOGGED IN ── */
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = Auth.getUser();
+      if (user) {
+        document.getElementById('authForms').style.display = 'none';
+        const pp = document.getElementById('profilePanel');
+        pp.style.display = 'block';
+        document.getElementById('profileName').textContent = user.name;
+        document.getElementById('profileEmail').textContent = user.email;
+        document.getElementById('cartCount').textContent = Cart.count();
+      }
+
+      // check URL param ?tab=register
+      if (new URLSearchParams(window.location.search).get('tab') === 'register') {
+        switchTab('register');
+      }
+    });
+  </script>
+</body>
+</html>

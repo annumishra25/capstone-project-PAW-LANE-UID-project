@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adopt a Pet — PawLane</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 5% 60px;
+      background: linear-gradient(135deg, var(--warm-white) 0%, var(--blush) 100%);
+    }
+    .auth-card {
+      background: white;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+    .auth-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .auth-header h1 {
+      font-family: var(--font-display);
+      color: var(--brown-dark);
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .auth-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      background: #fcf9f5;
+      border: 1px solid rgba(200,132,58,0.2);
+      border-radius: 12px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      outline: none;
+      transition: all var(--transition);
+    }
+    .form-control:focus {
+      border-color: var(--caramel);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(200,132,58,0.1);
+    }
+    .form-submit {
+      width: 100%;
+      background: var(--caramel);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      margin-top: 10px;
+    }
+    .form-submit:hover {
+      background: var(--brown);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(107,63,31,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <span class="paw">🐾</span>Paw<span>Lane</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pets.html" class="active">Our Pets</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="charity.html">Charity</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="auth.html">Account</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-cart" onclick="openCart()">
+        🛒 Cart <span class="cart-count">0</span>
+      </button>
+      <button class="btn-nav-auth">Login / Register</button>
+    </div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1 id="adoptTitle">Adoption Inquiry</h1>
+        <p>Please provide your biodata down below. We need your address and phone number to contact you about your new family member!</p>
+      </div>
+
+      <form id="adoptForm" onsubmit="handleAdopt(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" class="form-control" id="a_name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" class="form-control" placeholder="+91 XXXXX XXXXX" required>
+        </div>
+        <div class="form-group">
+          <label>Complete Address</label>
+          <textarea class="form-control" rows="4" placeholder="Your residential address" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Upload your ID certificate (Proof of Identity)</label>
+          <input type="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required style="padding: 9px 16px;">
+        </div>
+        <div class="form-group">
+          <label>Why do you want to adopt this pet?</label>
+          <textarea class="form-control" rows="3" placeholder="Tell us about yourself..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Submit Application 🐾</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="successModal">
+    <div class="modal" style="text-align:center; padding: 40px 30px; max-width: 450px;">
+      <div style="font-size: 4rem; margin-bottom: 20px;">📋</div>
+      <h2 style="font-family: var(--font-display); color: var(--brown-dark); margin-bottom: 12px; font-size: 1.8rem;">Application Submitted!</h2>
+      <p style="color: var(--charcoal); font-size: 1.05rem; line-height: 1.6; margin-bottom: 30px;">
+        Your application will now go for approval and counseling. A representative from our shop will contact you shortly to guide you through the next steps before the adoption can be finalized.
+      </p>
+      <button onclick="window.location.href='pets.html'" class="btn-primary" style="width: 100%; justify-content: center;">Return to Pets</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!Auth.isLoggedIn()) {
+        window.location.href = 'auth.html';
+        return;
+      }
+      
+      // Pre-fill user name
+      const user = Auth.getUser();
+      if (user && user.name) {
+        document.getElementById('a_name').value = user.name;
+      }
+
+      // Read pet name
+      const params = new URLSearchParams(window.location.search);
+      const petName = params.get('pet');
+      if (petName) {
+        document.getElementById('adoptTitle').textContent = `Adopt ${petName} 🐾`;
+      }
+    });
+
+    function handleAdopt(e) {
+      e.preventDefault();
+      document.getElementById('successModal').classList.add('open');
+    }
+  </script>
+</body>
+</html>
